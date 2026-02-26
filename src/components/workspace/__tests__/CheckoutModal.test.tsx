@@ -41,9 +41,9 @@ describe('CheckoutModal', () => {
   test('renders desk and chair details', () => {
     render(<CheckoutModal {...defaultProps} />);
     expect(screen.getByText('Test Desk')).toBeInTheDocument();
-    expect(screen.getByText('$50/mo')).toBeInTheDocument();
+    expect(screen.getAllByText('$50/mo').length).toBeGreaterThan(0);
     expect(screen.getByText('Test Chair')).toBeInTheDocument();
-    expect(screen.getByText('$30/mo')).toBeInTheDocument();
+    expect(screen.getAllByText('$30/mo').length).toBeGreaterThan(0);
   });
 
   test('calculates total correctly', () => {

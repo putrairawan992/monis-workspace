@@ -20,11 +20,11 @@ describe('Home Page', () => {
     // Check tabs
     expect(screen.getByText('Desks')).toBeInTheDocument();
     expect(screen.getByText('Chairs')).toBeInTheDocument();
-    expect(screen.getByText('Accessories')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Accessories' })).toBeInTheDocument();
     
     // Check initial desk list (Desks tab is default)
-    expect(screen.getByText('Oak Desk')).toBeInTheDocument();
-    expect(screen.getByText('White Standing Desk')).toBeInTheDocument();
+    expect(screen.getAllByText('Oak Desk').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('White Standing Desk').length).toBeGreaterThan(0);
   });
 
   test('can switch between tabs', () => {
@@ -34,15 +34,16 @@ describe('Home Page', () => {
     const chairTab = screen.getByText('Chairs');
     fireEvent.click(chairTab);
     
-    expect(screen.getByText('Ergo Chair')).toBeInTheDocument();
-    expect(screen.getByText('Minimal Chair')).toBeInTheDocument();
+    // Using getAllByText because it might appear in the summary as well
+    expect(screen.getAllByText('Ergo Chair').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Minimal Chair').length).toBeGreaterThan(0);
     
     // Switch to Accessories tab
-    const accessoriesTab = screen.getByText('Accessories');
+    const accessoriesTab = screen.getByRole('button', { name: 'Accessories' });
     fireEvent.click(accessoriesTab);
     
-    expect(screen.getByText('Monitor')).toBeInTheDocument();
-    expect(screen.getByText('Desk Lamp')).toBeInTheDocument();
+    expect(screen.getAllByText('Monitor').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Desk Lamp').length).toBeGreaterThan(0);
   });
 
   test('opens checkout modal when Rent button is clicked', () => {
