@@ -1,22 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## monis.rent — Workspace Builder
+
+Interactive workspace configurator: pick a desk, choose a chair, add accessories, and visually preview the setup before renting.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
+
+- Desk selection (2+ options)
+- Chair selection (2+ options)
+- Accessories with limits (monitors, lamp, plants, etc.)
+- Live visual preview that updates as you change the setup
+- Checkout modal with itemized summary + monthly total
+
+## Deploy (Vercel)
+
+1. Push this project to GitHub (this folder is the app root).
+2. In Vercel, import the GitHub repository.
+3. Set:
+   - Framework Preset: Next.js
+   - Root Directory: `monis-workspace`
+4. Deploy.
+
+## GitHub collaborator
+
+Add `monis-bot` as a collaborator on the GitHub repository.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
